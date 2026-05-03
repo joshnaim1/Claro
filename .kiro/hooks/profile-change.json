@@ -1,0 +1,13 @@
+{
+  "name": "Profile Change Watcher",
+  "version": "1.0.0",
+  "description": "Re-runs the Transformation Agent when the user switches disability profiles",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/steering.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The disability profile was changed. Re-run the Transformation Agent with the new profile."
+  }
+}

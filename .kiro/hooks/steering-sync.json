@@ -1,0 +1,13 @@
+{
+  "name": "Steering File Sync",
+  "version": "1.0.0",
+  "description": "Logs changes when the steering file is modified and updates the UI display",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/steering.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "[Profile Agent] steering.md updated — check Insights page for changes"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Accessibility Self-Check",
+  "description": "When a markdown file is saved in the project root or docs/ directory, automatically reads the file and runs lightweight local accessibility heuristics: flags sentences over 25 words, paragraphs over 150 words without heading breaks, missing alt text in images, heading hierarchy violations, and computes Flesch-Kincaid readability grade level. Outputs a summary to chat.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.md",
+      "docs/**/*.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A markdown file was just saved. Perform a lightweight accessibility self-check using ONLY local heuristics (no external API calls, no Bedrock calls). Read the saved file and check the following:\n\n1. **Long sentences**: Flag any sentence longer than 25 words. Report the line numbers.\n2. **Long paragraphs**: Flag any paragraph longer than 150 words that doesn't have a heading break. Report the starting line number.\n3. **Missing alt text**: Check all markdown image syntax `![]()` — flag any where the alt text bracket is empty. Report line numbers.\n4. **Heading hierarchy violations**: Check that headings don't skip levels (e.g., jumping from `#` to `###` without `##`). Report the line numbers and the violation.\n5. **Flesch-Kincaid readability grade level**: Compute it using the standard formula:\n   - FK Grade = 0.39 × (total words / total sentences) + 11.8 × (total syllables / total words) − 15.59\n   - Count syllables by counting vowel groups (consecutive vowels count as one syllable), minimum 1 syllable per word.\n\nOutput format when issues are found:\n```\n📋 Accessibility self-check on {filename}:\n   ⚠️ {count} sentences over 25 words (lines {line_numbers})\n   ⚠️ {count} paragraphs over 150 words without heading break (line {line_numbers})\n   ✅ All images have alt text (or ⚠️ {count} images missing alt text (lines {line_numbers}))\n   ✅ Heading hierarchy is valid (or ⚠️ {count} heading hierarchy violations (lines {line_numbers}))\n   📊 Readability: Grade {score} (target: ≤ 10)\n```\n\nOutput format when zero issues are found:\n```\n✅ {filename} passes accessibility self-check\n```\n\nIMPORTANT: Do NOT use any MCP tools, Bedrock, or external services. Only use file reading tools and your own computation. Keep the output concise — just the summary block, no extra explanation."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "claro-accessibility": {
+      "command": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "args": [
+        "/Users/joshnaim/Claro/backend/mcp_server.py"
+      ],
+      "env": {
+        "AWS_DEFAULT_REGION": "us-east-1"
+      },
+      "autoApprove": [
+        "diagnose_accessibility",
+        "transform_document"
+      ]
+    }
+  }
+}

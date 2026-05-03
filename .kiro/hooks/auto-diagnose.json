@@ -1,0 +1,13 @@
+{
+  "name": "Auto-Diagnose on Upload",
+  "version": "1.0.0",
+  "description": "Automatically runs Ingestion and Diagnosis agents when a document is uploaded",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["uploads/*"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new document was uploaded. Run the Ingestion Agent followed by the Diagnosis Agent."
+  }
+}
